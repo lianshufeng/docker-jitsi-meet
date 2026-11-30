@@ -31,20 +31,20 @@ powershell -c "(Get-Content 'jigasi\Dockerfile') -replace 'FROM \${JITSI_REPO}/b
 
 echo docker-compose.yml
 
-powershell -c "(Get-Content 'docker-compose.yml') -replace 'image: jitsi/web:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:web' | Set-Content 'docker-compose.yml'"
+powershell -c "(Get-Content 'docker-compose.yml') -replace 'image: (?:jitsi|\$\{JITSI_IMAGE_REPO:-ghcr\.io/jitsi\})/web:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:web' | Set-Content 'docker-compose.yml'"
 
-powershell -c "(Get-Content 'docker-compose.yml') -replace 'image: jitsi/prosody:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:prosody' | Set-Content 'docker-compose.yml'"
+powershell -c "(Get-Content 'docker-compose.yml') -replace 'image: (?:jitsi|\$\{JITSI_IMAGE_REPO:-ghcr\.io/jitsi\})/prosody:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:prosody' | Set-Content 'docker-compose.yml'"
 
-powershell -c "(Get-Content 'docker-compose.yml') -replace 'image: jitsi/jicofo:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:jicofo' | Set-Content 'docker-compose.yml'"
+powershell -c "(Get-Content 'docker-compose.yml') -replace 'image: (?:jitsi|\$\{JITSI_IMAGE_REPO:-ghcr\.io/jitsi\})/jicofo:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:jicofo' | Set-Content 'docker-compose.yml'"
 
-powershell -c "(Get-Content 'docker-compose.yml') -replace 'image: jitsi/jvb:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:jvb' | Set-Content 'docker-compose.yml'"
+powershell -c "(Get-Content 'docker-compose.yml') -replace 'image: (?:jitsi|\$\{JITSI_IMAGE_REPO:-ghcr\.io/jitsi\})/jvb:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:jvb' | Set-Content 'docker-compose.yml'"
 
 
 :: jibri.yml 远程屏幕录制
-powershell -c "(Get-Content 'jibri.yml') -replace 'image: jitsi/jibri:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:jibri' | Set-Content 'jibri.yml'"
+powershell -c "(Get-Content 'jibri.yml') -replace 'image: (?:jitsi|\$\{JITSI_IMAGE_REPO:-ghcr\.io/jitsi\})/jibri:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:jibri' | Set-Content 'jibri.yml'"
 
 :: jigasi.yml 实时转写
-powershell -c "(Get-Content 'jigasi.yml') -replace 'image: jitsi/jigasi:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:jigasi' | Set-Content 'jigasi.yml'"
+powershell -c "(Get-Content 'jigasi.yml') -replace 'image: (?:jitsi|\$\{JITSI_IMAGE_REPO:-ghcr\.io/jitsi\})/jigasi:\${JITSI_IMAGE_VERSION:-unstable}', 'image: lianshufeng/meet-jitsi:jigasi' | Set-Content 'jigasi.yml'"
 
 
 
